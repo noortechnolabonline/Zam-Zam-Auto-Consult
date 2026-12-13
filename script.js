@@ -8,11 +8,11 @@ const specRow = quick => `<div class="spec-row">${quick.map(([v, k]) => `<div><b
 
 const mega = $("#megaMenu");
 if (mega) mega.innerHTML = CATEGORIES.map(c =>
-  `<a href="${BASE}trucks/?type=${c.id}" class="mega-card">${eImg(c.file, c.ph, c.name)}<span>${c.name}</span></a>`).join("");
+  `<a href="${BASE}trucks?type=${c.id}" class="mega-card">${eImg(c.file, c.ph, c.name)}<span>${c.name}</span></a>`).join("");
 
 const catGrid = $("#catGrid");
 if (catGrid) catGrid.innerHTML = CATEGORIES.map(c => `
-  <a href="${BASE}trucks/?type=${c.id}" class="cat">
+  <a href="${BASE}trucks?type=${c.id}" class="cat">
     <div class="cat-img">${eImg(c.file, c.ph, c.name)}</div>
     <div class="cat-info"><div><h3>${c.name}</h3><small>${c.sub}</small></div><span class="cat-arrow"><svg class="i"><use href="#i-right"/></svg></span></div>
   </a>`).join("");
@@ -29,13 +29,13 @@ if (featTabsEl) {
         <h3>${p.name}</h3>
         <p>${p.desc}</p>
         ${specRow(p.quick)}
-        <div class="feat-btns"><a href="#contact" class="btn btn-red" data-model="${p.name}">Check Availability</a><a href="${BASE}trucks/?type=${p.cat}" class="btn btn-line">More ${CATEGORIES.find(c => c.id === p.cat).name}</a></div>
+        <div class="feat-btns"><a href="#contact" class="btn btn-red" data-model="${p.name}">Check Availability</a><a href="${BASE}trucks?type=${p.cat}" class="btn btn-line">More ${CATEGORIES.find(c => c.id === p.cat).name}</a></div>
       </div>
     </div>`).join("");
 }
 
 const footerCats = $(".footer-cats");
-if (footerCats) footerCats.insertAdjacentHTML("beforeend", CATEGORIES.map(c => `<a href="${BASE}trucks/?type=${c.id}">${c.name}</a>`).join(""));
+if (footerCats) footerCats.insertAdjacentHTML("beforeend", CATEGORIES.map(c => `<a href="${BASE}trucks?type=${c.id}">${c.name}</a>`).join(""));
 
 const modelSelect = $("#f-model");
 if (modelSelect) modelSelect.insertAdjacentHTML("beforeend",
@@ -69,8 +69,10 @@ const scrollToId = (id, smooth = true) => {
   }, t));
   return true;
 };
-const samePage = url => url.origin === location.origin &&
-  url.pathname.replace(/index\.html$/, "") === location.pathname.replace(/index\.html$/, "");
+const cleanPath = p => p.replace(/index\.html$/, "").replace(/\.html$/, "").replace(/(.)\/$/, "$1");
+const samePage = url => url.origin === location.origin && cleanPath(url.pathname) === cleanPath(location.pathname);
+// Never show "index.html" or ".html" in the address bar
+if (/\.html$/.test(location.pathname)) history.replaceState(null, "", cleanPath(location.pathname) + location.search + location.hash);
 document.addEventListener("click", e => {
   const a = e.target.closest("a[href]");
   if (!a || a.target === "_blank" || e.ctrlKey || e.metaKey || e.shiftKey) return;

@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /home
 
-# When the website address is final, add:
-# Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https://www.zamzam-autoconsult.online/sitemap.xml
