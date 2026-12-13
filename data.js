@@ -1,4 +1,7 @@
 // ===== Trucks used by the home page and products page =====
+
+// Site root, worked out from where this file lives, so pages in sub-folders (/trucks/, /privacy/) find images and links.
+const BASE = (document.currentScript && document.currentScript.src.replace(/data\.js[^/]*$/, "")) || "";
 // Edit this file to change models, text and photos.
 
 // YOUR OWN PHOTOS: copy them into assets/eicher/ using the file names below (see assets/eicher/README.txt),
@@ -46,7 +49,7 @@ const FEATURED = ["Eicher 10.75", "Eicher 10.59", "Eicher 11.10", "Tata 407", "T
 // Renders the truck photo: your own photo if listed in MY_PHOTOS, else the set photo,
 // else a branded card with the model name (never a photo of the wrong truck).
 const eImg = (file, ph, alt, extra = "") => {
-  const src = MY_PHOTOS.includes(file) ? "assets/eicher/" + file : ph;
+  const src = MY_PHOTOS.includes(file) ? BASE + "assets/eicher/" + file : (ph && !/^https?:/.test(ph) ? BASE + ph : ph);
   if (src) return `<img src="${src}" alt="${alt}" loading="lazy" decoding="async" ${extra}>`;
   const tata = /^tata/i.test(alt);
   const model = alt.replace(/^(Eicher|Tata)\s*/i, "");

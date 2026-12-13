@@ -23,16 +23,15 @@ catalog.innerHTML = CATEGORIES.map(c => {
     </article>`).join("");
 }).join("");
 
-// Category filter (also reads #lmd, #hd, #bus ... from the URL)
+// Category filter (also reads ?type=eicher / ?type=tata from the link)
 const tabs = [...tabsEl.children];
 function filter(cat) {
   if (!tabs.some(t => t.dataset.cat === cat)) cat = "all";
   tabs.forEach(t => t.classList.toggle("active", t.dataset.cat === cat));
   catalog.querySelectorAll("[data-cat]").forEach(el => el.classList.toggle("hide", cat !== "all" && el.dataset.cat !== cat));
 }
-tabs.forEach(t => t.addEventListener("click", () => {
-  history.replaceState(null, "", t.dataset.cat === "all" ? "products.html" : "#" + t.dataset.cat);
-  filter(t.dataset.cat);
-}));
-window.addEventListener("hashchange", () => filter(location.hash.slice(1)));
-filter(location.hash.slice(1));
+tabs.forEach(t => t.addEventListener("click", () => filter(t.dataset.cat)));
+// Links like /trucks/?type=tata open on that tab; the address is then tidied back to /trucks/
+const startCat = new URLSearchParams(location.search).get("type") || location.hash.slice(1);
+filter(startCat);
+if (location.search || location.hash) history.replaceState(null, "", location.pathname);

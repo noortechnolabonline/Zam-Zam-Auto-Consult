@@ -8,11 +8,11 @@ const specRow = quick => `<div class="spec-row">${quick.map(([v, k]) => `<div><b
 
 const mega = $("#megaMenu");
 if (mega) mega.innerHTML = CATEGORIES.map(c =>
-  `<a href="products.html#${c.id}" class="mega-card">${eImg(c.file, c.ph, c.name)}<span>${c.name}</span></a>`).join("");
+  `<a href="${BASE}trucks/?type=${c.id}" class="mega-card">${eImg(c.file, c.ph, c.name)}<span>${c.name}</span></a>`).join("");
 
 const catGrid = $("#catGrid");
 if (catGrid) catGrid.innerHTML = CATEGORIES.map(c => `
-  <a href="products.html#${c.id}" class="cat">
+  <a href="${BASE}trucks/?type=${c.id}" class="cat">
     <div class="cat-img">${eImg(c.file, c.ph, c.name)}</div>
     <div class="cat-info"><div><h3>${c.name}</h3><small>${c.sub}</small></div><span class="cat-arrow"><svg class="i"><use href="#i-right"/></svg></span></div>
   </a>`).join("");
@@ -29,13 +29,13 @@ if (featTabsEl) {
         <h3>${p.name}</h3>
         <p>${p.desc}</p>
         ${specRow(p.quick)}
-        <div class="feat-btns"><a href="#contact" class="btn btn-red" data-model="${p.name}">Check Availability</a><a href="products.html#${p.cat}" class="btn btn-line">More ${CATEGORIES.find(c => c.id === p.cat).name}</a></div>
+        <div class="feat-btns"><a href="#contact" class="btn btn-red" data-model="${p.name}">Check Availability</a><a href="${BASE}trucks/?type=${p.cat}" class="btn btn-line">More ${CATEGORIES.find(c => c.id === p.cat).name}</a></div>
       </div>
     </div>`).join("");
 }
 
 const footerCats = $(".footer-cats");
-if (footerCats) footerCats.insertAdjacentHTML("beforeend", CATEGORIES.map(c => `<a href="products.html#${c.id}">${c.name}</a>`).join(""));
+if (footerCats) footerCats.insertAdjacentHTML("beforeend", CATEGORIES.map(c => `<a href="${BASE}trucks/?type=${c.id}">${c.name}</a>`).join(""));
 
 const modelSelect = $("#f-model");
 if (modelSelect) modelSelect.insertAdjacentHTML("beforeend",
@@ -52,6 +52,40 @@ document.addEventListener("click", e => {
   const s = e.target.closest("[data-intent]");
   if (s && intentSelect) intentSelect.value = s.dataset.intent;
 });
+
+// ---------- Clean addresses: scroll to sections without "#section" in the address bar ----------
+const scrollToId = (id, smooth = true) => {
+  const el = id && document.getElementById(id);
+  if (!el) return false;
+  el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  // images loading during the scroll can move the section; land exactly on it afterwards
+  // (skipped if the visitor starts scrolling by hand)
+  const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  let userMoved = false;
+  const stop = () => (userMoved = true);
+  ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, stop, { once: true, passive: true }));
+  [700, 1400].forEach(t => setTimeout(() => {
+    if (!userMoved && Math.abs(el.getBoundingClientRect().top - pad) > 30) el.scrollIntoView({ behavior: "auto", block: "start" });
+  }, t));
+  return true;
+};
+const samePage = url => url.origin === location.origin &&
+  url.pathname.replace(/index\.html$/, "") === location.pathname.replace(/index\.html$/, "");
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (!a || a.target === "_blank" || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const url = new URL(a.getAttribute("href"), location.href);
+  if (!url.hash || !samePage(url)) return;
+  if (scrollToId(decodeURIComponent(url.hash.slice(1)))) e.preventDefault();
+});
+// Arrived with a #section (e.g. from another page): jump there, then tidy the address
+if (location.hash && !location.hash.startsWith("#i-")) {
+  const id = decodeURIComponent(location.hash.slice(1));
+  window.addEventListener("load", () => setTimeout(() => {
+    scrollToId(id, false);
+    history.replaceState(null, "", location.pathname + location.search);
+  }, 60));
+}
 
 // ---------- Header ----------
 const header = $("#header");
