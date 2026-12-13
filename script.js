@@ -3,7 +3,6 @@ const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
 // ---------- Content built from data.js ----------
-const FEATURED = ["Eicher Pro 2059XP", "Eicher Pro 3019", "Eicher Pro 6048", "Eicher Pro 8035XM", "Eicher Skyline Pro"];
 const findProduct = name => PRODUCTS.find(p => p.name === name);
 const specRow = quick => `<div class="spec-row">${quick.map(([v, k]) => `<div><b>${v}</b><span>${k}</span></div>`).join("")}</div>`;
 
@@ -21,16 +20,16 @@ if (catGrid) catGrid.innerHTML = CATEGORIES.map(c => `
 const featTabsEl = $("#featTabs"), featWrap = $("#featWrap");
 if (featTabsEl) {
   const items = FEATURED.map(findProduct).filter(Boolean);
-  featTabsEl.innerHTML = items.map((p, i) => `<button class="tab${i ? "" : " active"}" data-feat="${i}">${p.name.replace("Eicher ", "")}</button>`).join("");
+  featTabsEl.innerHTML = items.map((p, i) => `<button class="tab${i ? "" : " active"}" data-feat="${i}">${p.name}</button>`).join("");
   featWrap.innerHTML = items.map((p, i) => `
     <div class="feat${i ? "" : " active"}">
       <div class="feat-img">${eImg(p.file, p.ph, p.name)}</div>
       <div class="feat-body">
-        <span class="tag">${CATEGORIES.find(c => c.id === p.cat).name}</span>
+        <span class="tag">Pre-owned · ${CATEGORIES.find(c => c.id === p.cat).name}</span>
         <h3>${p.name}</h3>
         <p>${p.desc}</p>
         ${specRow(p.quick)}
-        <div class="feat-btns"><a href="#contact" class="btn btn-red" data-model="${p.name}">Get Best Price</a><a href="products.html#${p.cat}" class="btn btn-line">More ${CATEGORIES.find(c => c.id === p.cat).name}</a></div>
+        <div class="feat-btns"><a href="#contact" class="btn btn-red" data-model="${p.name}">Check Availability</a><a href="products.html#${p.cat}" class="btn btn-line">More ${CATEGORIES.find(c => c.id === p.cat).name}</a></div>
       </div>
     </div>`).join("");
 }
@@ -41,14 +40,14 @@ if (footerCats) footerCats.insertAdjacentHTML("beforeend", CATEGORIES.map(c => `
 const modelSelect = $("#f-model");
 if (modelSelect) modelSelect.insertAdjacentHTML("beforeend",
   CATEGORIES.map(c => `<optgroup label="${c.name}">${PRODUCTS.filter(p => p.cat === c.id).map(p => `<option>${p.name}</option>`).join("")}</optgroup>`).join("") +
-  `<option>Other / not sure</option>`);
+  `<option>Other model</option><option>Not sure, please suggest</option>`);
 // "Get Best Price" buttons pre-fill the enquiry form
 const intentSelect = $("#f-intent");
 document.addEventListener("click", e => {
   const m = e.target.closest("[data-model]");
   if (m && modelSelect) {
     modelSelect.value = m.dataset.model;
-    if (intentSelect) intentSelect.value = "Best price quote";
+    if (intentSelect) intentSelect.value = "Price & availability";
   }
   const s = e.target.closest("[data-intent]");
   if (s && intentSelect) intentSelect.value = s.dataset.intent;
@@ -278,17 +277,33 @@ $$(".faq-item").forEach(d => d.addEventListener("toggle", () => {
   if (d.open) $$(".faq-item").forEach(o => { if (o !== d) o.open = false; });
 }));
 
-// ---------- Forms (front-end only - connect to email / WhatsApp / backend later) ----------
+// ---------- Requirement form: sends every detail to Imran Vahora on WhatsApp ----------
 const contactForm = $("#contactForm");
 contactForm && contactForm.addEventListener("submit", e => {
   e.preventDefault();
-  $("#formMsg").textContent = "Thank you! Our team will call you back shortly with the best price.";
-  contactForm.reset();
+  const f = contactForm.elements;
+  const val = n => (f[n] && f[n].value.trim()) || "-";
+  const text = [
+    "Hi Imran Vahora, I am looking for a used truck.",
+    "",
+    `Name: ${val("name")}`,
+    `Mobile: ${val("phone")}`,
+    `I need: ${val("intent")}`,
+    `Truck: ${val("model") === "-" ? "Not decided yet" : val("model")}`,
+    `Details: ${val("message")}`,
+    "",
+    "(Sent from the Zam Zam Auto Consult website)",
+  ].join("\n");
+  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+  // new tab on computers; on phones this opens the WhatsApp app
+  const win = window.open(url, "_blank");
+  if (win) win.opener = null; else location.href = url;
+  $("#formMsg").innerHTML = `Opening WhatsApp with your details. If it did not open, <a href="${url}" target="_blank" rel="noopener">tap here to send</a>.`;
 });
 const newsForm = $("#newsForm");
 newsForm && newsForm.addEventListener("submit", e => {
   e.preventDefault();
-  newsForm.outerHTML = "<p class=\"nl-done\">✓ Thanks for subscribing! We will keep you updated.</p>";
+  newsForm.outerHTML = "<p class=\"nl-done\">✓ Thanks! We will tell you when a good used Eicher comes in.</p>";
 });
 
 $$(".year").forEach(y => (y.textContent = new Date().getFullYear()));

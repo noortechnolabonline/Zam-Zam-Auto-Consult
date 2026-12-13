@@ -2,7 +2,7 @@
 const catalog = document.getElementById("catalog");
 const tabsEl = document.getElementById("filterTabs");
 
-tabsEl.innerHTML = `<button class="tab active" data-cat="all">All Eicher Models</button>` +
+tabsEl.innerHTML = `<button class="tab active" data-cat="all">All Trucks</button>` +
   CATEGORIES.map(c => `<button class="tab" data-cat="${c.id}">${c.name}</button>`).join("");
 
 catalog.innerHTML = CATEGORIES.map(c => {
@@ -11,13 +11,13 @@ catalog.innerHTML = CATEGORIES.map(c => {
     <article class="p-card" data-cat="${p.cat}">
       <div class="p-img">${eImg(p.file, p.ph, p.name)}${p.badge ? `<span class="badge">${p.badge}</span>` : ""}</div>
       <div class="p-body">
-        <span class="tag">${c.name}</span>
+        <span class="tag">Pre-owned · ${c.name}</span>
         <h3>${p.name}</h3>
         <p>${p.desc}</p>
         <div class="spec-row">${p.quick.map(([v, k]) => `<div><b>${v}</b><span>${k}</span></div>`).join("")}</div>
         <div class="p-actions">
-          <a href="https://wa.me/917801933232?text=${encodeURIComponent("Hi, please share the best price for " + p.name)}" class="btn btn-line">WhatsApp</a>
-          <a href="index.html#contact" class="btn btn-red">Get Best Price</a>
+          <a href="https://wa.me/917801933232?text=${encodeURIComponent("Hi, do you have a used " + p.name + " for sale? Please share year, km, photos and price.")}" class="btn btn-red"><svg class="i"><use href="#i-chat"/></svg>Check Availability</a>
+          <a href="tel:+917801933232" class="btn btn-line" aria-label="Call about ${p.name}"><svg class="i"><use href="#i-phone"/></svg>Call</a>
         </div>
       </div>
     </article>`).join("");
