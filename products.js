@@ -12,7 +12,7 @@ catalog.innerHTML = CATEGORIES.map(c => {
       <div class="p-img">${eImg(p.file, p.ph, p.name)}${p.badge ? `<span class="badge">${p.badge}</span>` : ""}</div>
       <div class="p-body">
         <span class="tag">Pre-owned · ${c.name}</span>
-        <h3>${p.name}</h3>
+        <h3>${p.page ? `<a href="${BASE}${p.page}">${p.name}</a>` : p.name}</h3>
         <p>${p.desc}</p>
         <div class="spec-row">${p.quick.map(([v, k]) => `<div><b>${v}</b><span>${k}</span></div>`).join("")}</div>
         <div class="p-actions">

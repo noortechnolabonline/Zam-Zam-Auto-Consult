@@ -29,7 +29,7 @@ if (featTabsEl) {
         <h3>${p.name}</h3>
         <p>${p.desc}</p>
         ${specRow(p.quick)}
-        <div class="feat-btns"><a href="#contact" class="btn btn-red" data-model="${p.name}">Check Availability</a><a href="${BASE}trucks?type=${p.cat}" class="btn btn-line">More ${CATEGORIES.find(c => c.id === p.cat).name}</a></div>
+        <div class="feat-btns"><a href="#contact" class="btn btn-red" data-model="${p.name}">Check Availability</a><a href="${p.page ? BASE + p.page : BASE + "trucks?type=" + p.cat}" class="btn btn-line">${p.page ? "Full Details" : "More " + CATEGORIES.find(c => c.id === p.cat).name}</a></div>
       </div>
     </div>`).join("");
 }

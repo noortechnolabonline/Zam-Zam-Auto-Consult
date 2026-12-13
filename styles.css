@@ -1232,3 +1232,59 @@ body.menu-open .whatsapp, body.menu-open .to-top { opacity: 0; visibility: hidde
   .city-ctas .btn { flex: 1 1 100%; }
   .used-notice { padding: 14px 16px; }
 }
+
+/* =====================================================================
+   v47 – contact, about, model and buying-guide pages
+   ===================================================================== */
+.contact-cards { padding: 50px 0 10px; }
+.cc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.cc { display: flex; flex-direction: column; gap: 4px; padding: 22px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,34,107,.06); transition: transform .3s var(--ease), box-shadow .3s; }
+.cc:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.cc-ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 8px; background: var(--light); }
+.cc-ico .i { width: 22px; height: 22px; }
+.cc-ico.fc-call { color: var(--red); background: rgba(227,6,19,.08); }
+.cc-ico.fc-wa { color: #1da851; background: rgba(37,211,102,.12); }
+.cc-ico.fc-pin { color: #c77d12; background: rgba(244,164,58,.15); }
+.cc b { font-family: var(--poppins); color: var(--blue); font-size: 17px; }
+.cc span { color: var(--ink); font-size: 15px; }
+.cc small { color: var(--muted); font-size: 13px; }
+
+.about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: start; }
+.about-grid .legal { max-width: none; }
+.about-grid aside { position: sticky; top: 110px; }
+
+.model-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+.model-photo img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; box-shadow: 0 24px 60px rgba(0,34,107,.18); }
+.model-info h2 { font-family: var(--poppins); font-size: clamp(24px, 3vw, 34px); color: var(--blue); margin-bottom: 14px; line-height: 1.2; }
+.model-info p { color: var(--muted); font-size: 16.5px; margin-bottom: 22px; }
+.model-info .spec-row { margin-bottom: 6px; }
+.city-why-list li div p { color: var(--ink); font-size: 15.5px; }
+
+.guide ol { padding-left: 22px; margin: 8px 0; display: grid; gap: 8px; }
+.guide ol li { color: #3d4555; font-size: 16px; }
+.guide .faq-list { margin-top: 10px; }
+.table-wrap { overflow-x: auto; margin: 10px 0; }
+.guide-table { width: 100%; border-collapse: collapse; min-width: 480px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,34,107,.06); }
+.guide-table th { background: var(--blue); color: #fff; text-align: left; padding: 12px 16px; font-family: var(--poppins); font-size: 14px; }
+.guide-table td { padding: 12px 16px; border-top: 1px solid var(--line); font-size: 15px; color: #3d4555; }
+.guide-table tr:nth-child(even) td { background: var(--light); }
+
+@media (max-width: 1000px) {
+  .cc-grid { grid-template-columns: 1fr 1fr; }
+  .about-grid, .model-grid { grid-template-columns: 1fr; gap: 30px; }
+  .about-grid aside { position: static; }
+}
+@media (max-width: 520px) { .cc-grid { grid-template-columns: 1fr; } }
+
+/* v47 – 5-column footer (brand, trucks, links, areas, contact) */
+.footer-grid { grid-template-columns: 1.3fr .95fr .8fr .7fr 1.1fr; gap: 36px; }
+.p-body h3 a { color: inherit; }
+.p-body h3 a:hover { color: var(--red); }
+@media (max-width: 1100px) {
+  .footer-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .f-contact { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .f-contact h4 { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: 1fr 1fr !important; }
+}
