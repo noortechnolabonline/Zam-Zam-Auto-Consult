@@ -1288,3 +1288,10 @@ body.menu-open .whatsapp, body.menu-open .to-top { opacity: 0; visibility: hidde
 @media (max-width: 640px) {
   .footer-grid { grid-template-columns: 1fr 1fr !important; }
 }
+
+/* v48 – Gujarati local text + 404 */
+.gu-box { margin: 18px 0 22px; padding: 16px 18px; border-radius: 14px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--red); }
+.gu-box h3 { font-size: 17px; color: var(--blue); margin-bottom: 6px; font-family: "Noto Sans Gujarati", "Nirmala UI", "Shruti", var(--body); }
+.gu-box p { margin: 0 !important; font-size: 15px; line-height: 1.7; color: var(--ink); font-family: "Noto Sans Gujarati", "Nirmala UI", "Shruti", var(--body); }
+.gu-box a { color: var(--red); font-weight: 600; }
+.nf { padding: 90px 0 80px; }
