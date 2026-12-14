@@ -7,7 +7,7 @@ export default function VisitUs() {
       <div className="dealer-card">
         <span className="eyebrow">Visit Us</span>
         <h2>{SITE.name}</h2>
-        <p className="dealer-name">{SITE.owner}</p>
+        <p className="dealer-name">Imran Abdulmajid Vahora</p>
         <ul className="dealer-info">
           <li><Icon name="pin" />Ratanpur, Kheda, Gujarat, India</li>
           <li><Icon name="phone" />{PHONES.imran.display} ({PHONES.imran.name}, call &amp; WhatsApp)</li>

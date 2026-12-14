@@ -47,7 +47,7 @@ export default function TrucksPage() {
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
-          <p className="note">GVW values are indicative for each model. Year, kilometres and condition vary by truck. Call or WhatsApp {PHONES.imran.name} on {PHONES.imran.short}, or call {PHONES.majid.name} on {PHONES.majid.short}, for the trucks in stock today. Visit our yard in Ratanpur, Kheda, Gujarat.</p>
+          <p className="note">GVW values are indicative for each model. Year, kilometres and condition vary by truck. Call or WhatsApp {PHONES.imran.name} on {PHONES.imran.short} for the trucks in stock today. Visit our yard in Ratanpur, Kheda, Gujarat.</p>
           <UsedNotice />
           <p className="note">Buying from nearby? See {CITIES.map((c, i) => <span key={c.slug}>{i > 0 && " · "}<Link href={`/${c.slug}`}>{c.name}</Link></span>)}</p>
         </div>

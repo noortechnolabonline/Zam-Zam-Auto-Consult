@@ -10,7 +10,7 @@ const TRAIL: [string, string][] = [["Home", "/"], ["Contact", "/contact"]];
 
 export const metadata = seo(
   "Contact Zam Zam Auto Consult | Used Truck Dealer, Ratanpur, Kheda",
-  "Contact Zam Zam Auto Consult in Ratanpur, Kheda, Gujarat for used Eicher and Tata trucks. Call or WhatsApp Imran Vahora on 78019 33232 or Abdul Majid Vahora on 80005 47010. Open Mon–Sat, 9 AM–7 PM.",
+  "Contact Zam Zam Auto Consult in Ratanpur, Kheda, Gujarat for used Eicher and Tata trucks. Call or WhatsApp Imran Vahora on 78019 33232. Open Mon–Sat, 9 AM–7 PM.",
   "/contact",
 );
 
@@ -25,7 +25,6 @@ export default function ContactPage() {
         <div className="container">
           <div className="cc-grid">
             <a className="cc" href={PHONES.imran.tel}><span className="cc-ico fc-call"><Icon name="phone" /></span><b>{PHONES.imran.name}</b><span>{PHONES.imran.display}</span><small>Call &amp; WhatsApp</small></a>
-            <a className="cc" href={PHONES.majid.tel}><span className="cc-ico fc-call"><Icon name="phone" /></span><b>{PHONES.majid.name}</b><span>{PHONES.majid.display}</span><small>Call</small></a>
             <a className="cc" href={wa()}><span className="cc-ico fc-wa"><Icon name="chat" /></span><b>WhatsApp</b><span>{PHONES.imran.display}</span><small>Photos, prices &amp; stock</small></a>
             <a className="cc" href={SITE.mapUrl} target="_blank" rel="noopener"><span className="cc-ico fc-pin"><Icon name="pin" /></span><b>Our Yard</b><span>{SITE.address.text}</span><small>{SITE.hours}</small></a>
           </div>

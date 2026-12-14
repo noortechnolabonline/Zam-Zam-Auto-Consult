@@ -54,8 +54,7 @@ export default function PrivacyPage() {
 
             <h2>7. Contact us</h2>
             <p>Zam Zam Auto Consult, Ratanpur, Kheda, Gujarat, India<br />
-            Imran Vahora: <a href="tel:+917801933232">+91 78019 33232</a> (call &amp; WhatsApp)<br />
-            Abdul Majid Vahora: <a href="tel:+918000547010">+91 80005 47010</a> (call)</p>
+            Imran Vahora: <a href="tel:+917801933232">+91 78019 33232</a> (call &amp; WhatsApp)</p>
           </div>
         </section>
 

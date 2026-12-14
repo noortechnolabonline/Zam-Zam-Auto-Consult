@@ -33,7 +33,6 @@ export default function Footer() {
         <div className="f-contact">
           <h4>Contact</h4>
           <a href={PHONES.imran.tel}><span className="fc-ico fc-call"><Icon name="phone" /></span><span><b>{PHONES.imran.name}</b><small>Call</small></span></a>
-          <a href={PHONES.majid.tel}><span className="fc-ico fc-call"><Icon name="phone" /></span><span><b>{PHONES.majid.name}</b><small>Call</small></span></a>
           <a href={wa()}><span className="fc-ico fc-wa"><Icon name="chat" /></span><span><b>WhatsApp</b><small>{PHONES.imran.name}</small></span></a>
           <a href={SITE.mapUrl} target="_blank" rel="noopener"><span className="fc-ico fc-pin"><Icon name="pin" /></span><span><b>Ratanpur, Kheda</b><small>Gujarat, India</small></span></a>
         </div>

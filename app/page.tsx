@@ -52,17 +52,6 @@ const BUSINESS = {
         "gu",
         "hi"
       ]
-    },
-    {
-      "@type": "ContactPoint",
-      "telephone": "+91-80005-47010",
-      "contactType": "sales",
-      "name": "Abdul Majid Vahora",
-      "areaServed": "IN",
-      "availableLanguage": [
-        "gu",
-        "hi"
-      ]
     }
   ],
   "address": {

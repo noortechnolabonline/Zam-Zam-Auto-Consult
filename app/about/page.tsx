@@ -39,7 +39,6 @@ export default function AboutPage() {
               <p><Icon name="pin" />Ratanpur, Kheda, Gujarat 387570</p>
               <p><Icon name="clock" />Mon – Sat, 9 AM – 7 PM</p>
               <p><Icon name="phone" /><a href="tel:+917801933232">Imran Vahora: 78019 33232</a></p>
-              <p><Icon name="phone" /><a href="tel:+918000547010">Abdul Majid Vahora: 80005 47010</a></p>
               <Link href="/contact" className="btn btn-blue full">Contact Us</Link>
             </aside>
           </div>

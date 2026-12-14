@@ -49,7 +49,6 @@ const VisitCard = ({ title = "Visit Our Yard" }: { title?: string }) => (
     <p><Icon name="pin" />Ratanpur, Kheda, Gujarat</p>
     <p><Icon name="clock" />{SITE.hours}</p>
     <p><Icon name="phone" /><a href={PHONES.imran.tel}>{PHONES.imran.name}: {PHONES.imran.short}</a></p>
-    <p><Icon name="phone" /><a href={PHONES.majid.tel}>{PHONES.majid.name}: {PHONES.majid.short}</a></p>
     <a href={SITE.mapUrl} target="_blank" rel="noopener" className="btn btn-blue full"><Icon name="pin" />Get Directions</a>
   </div>
 );

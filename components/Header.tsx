@@ -79,7 +79,6 @@ export default function Header() {
             </ul>
             <div className="nav-foot">
               <a href={PHONES.imran.tel} className="btn btn-red full"><Icon name="phone" />Call {PHONES.imran.name}</a>
-              <a href={PHONES.majid.tel} className="btn btn-blue full"><Icon name="phone" />Call {PHONES.majid.name}</a>
               <a href={wa()} className="btn btn-wa full"><Icon name="chat" />WhatsApp {PHONES.imran.name}</a>
               <p><Icon name="pin" />Ratanpur, Kheda, Gujarat</p>
             </div>
