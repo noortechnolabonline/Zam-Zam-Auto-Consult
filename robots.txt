@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /home
+
+Sitemap: https://www.zamzam-autoconsult.online/sitemap.xml
