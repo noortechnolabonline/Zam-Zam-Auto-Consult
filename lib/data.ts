@@ -425,6 +425,42 @@ export const CITIES: CityPage[] = [
         "Yes. WhatsApp Imran Vahora on 78019 33232 and we send photos, year, kilometres and price first."
       ]
     ]
+  },
+  {
+    "slug": "used-eicher-trucks-gujarat",
+    "name": "Gujarat",
+    "h1": "Used Eicher & Tata Truck Dealer for All of Gujarat",
+    "title": "Used Eicher Truck Dealer in Gujarat | Zam Zam Auto Consult, Kheda",
+    "desc": "Second-hand Eicher 10.75, 10.59, 11.10 and Tata 407, LPT 709 trucks for buyers across Gujarat: Ahmedabad, Vadodara, Anand, Nadiad, Surat, Rajkot, Mehsana and more. Checked trucks, RC transfer and finance from Zam Zam Auto Consult, Kheda.",
+    "intro": "Buyers from <b>all over Gujarat</b> come to our yard in <b>Ratanpur, Kheda</b>, right in central Gujarat, for good second-hand Eicher and Tata trucks at a fair price.",
+    "why": [
+      [
+        "Central location",
+        "Kheda sits between Ahmedabad and Vadodara, so our yard is easy to reach from most of Gujarat."
+      ],
+      [
+        "Photos and price on WhatsApp first",
+        "Wherever you are in Gujarat, we send photos, year, kilometres and price before you travel."
+      ],
+      [
+        "Papers for any Gujarat RTO",
+        "We help with RC transfer, insurance and NOC paperwork for buyers from any district in Gujarat."
+      ]
+    ],
+    "faq": [
+      [
+        "Do you sell used Eicher trucks all over Gujarat?",
+        "Yes. Buyers come from Ahmedabad, Vadodara, Anand, Nadiad, Surat, Rajkot, Mehsana, Gandhinagar and across Gujarat to our yard in Ratanpur, Kheda."
+      ],
+      [
+        "Are you an authorised Eicher dealer?",
+        "No. Zam Zam Auto Consult is an independent dealer of second-hand (pre-owned) Eicher and Tata trucks. We do not sell new trucks."
+      ],
+      [
+        "How do I buy if I live far from Kheda?",
+        "WhatsApp Imran Vahora on 78019 33232. We send photos, year, kilometres and price first, and you visit only when you like a truck."
+      ]
+    ]
   }
 ];
 

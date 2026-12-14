@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { SITE, abs } from "./site";
 
 /** Full SEO tags for a page: title, description, canonical address, WhatsApp/Facebook/Twitter previews. */
-export function seo(title: string, description: string, path: string, opts: { noindex?: boolean } = {}): Metadata {
+export function seo(title: string, description: string, path: string, opts: { noindex?: boolean; languages?: Record<string, string>; locale?: string } = {}): Metadata {
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: abs(path) },
+    alternates: { canonical: abs(path), ...(opts.languages ? { languages: Object.fromEntries(Object.entries(opts.languages).map(([k, v]) => [k, abs(v)])) } : {}) },
     robots: opts.noindex ? { index: false, follow: true } : { index: true, follow: true, "max-image-preview": "large" },
     openGraph: {
-      type: "website", locale: "en_IN", siteName: SITE.name, url: abs(path), title, description,
+      type: "website", locale: opts.locale || "en_IN", siteName: SITE.name, url: abs(path), title, description,
       images: [{ url: abs(SITE.ogImage), width: 1200, height: 630, alt: "Used Eicher and Tata trucks for sale at Zam Zam Auto Consult, Kheda" }],
     },
     twitter: { card: "summary_large_image", title, description, images: [abs(SITE.ogImage)] },

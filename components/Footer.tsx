@@ -25,6 +25,7 @@ export default function Footer() {
           <Link href="/buy-used-eicher-truck">Buying Guide</Link>
           <Link href="/about">About Us</Link>
           <Link href="/contact">Contact Us</Link>
+          <Link href="/gu" lang="gu">ગુજરાતી</Link>
         </nav>
         <nav className="f-links" aria-label="Areas">
           <h4>Areas</h4>

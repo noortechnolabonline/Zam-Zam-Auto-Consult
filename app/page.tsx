@@ -10,11 +10,13 @@ import VisitUs from "@/components/VisitUs";
 import UsedNotice from "@/components/UsedNotice";
 import { HOME_FAQ } from "@/lib/data";
 import { seo, faqSchema } from "@/lib/seo";
+import { HOME_LANGS } from "@/lib/site";
 
 export const metadata = seo(
   "Zam Zam Auto Consult | Buy Pre-Owned Eicher & Tata Trucks in Kheda",
-  "Buy pre-owned Eicher 10.75, 10.59, 11.10 and Tata 407, LPT 709 trucks at Zam Zam Auto Consult, Ratanpur, Kheda. Checked trucks, clean papers, fair price and easy finance. Call 78019 33232.",
+  "Used Eicher truck dealer in Kheda, Gujarat. Buy pre-owned Eicher 10.75, 10.59, 11.10 and Tata 407, LPT 709 at Zam Zam Auto Consult, Ratanpur. Checked trucks, clean papers, easy finance. Call 78019 33232.",
   "/",
+  { languages: HOME_LANGS },
 );
 
 // Business details for Google (local search, maps, "near me")
@@ -36,7 +38,9 @@ const BUSINESS = {
     "Zamzam Autoconsult",
     "Zam Zam Autoconsult",
     "ZamZam Autoconsult Kheda",
-    "Zam Zam Auto Consult Kheda"
+    "Zam Zam Auto Consult Kheda",
+    "ઝમઝમ ઓટો કન્સલ્ટ",
+    "Abdul Majid Vahora Eicher Kheda"
   ],
   "description": "Used Eicher and Tata truck dealer in Ratanpur, Kheda, Gujarat. Checked second-hand Eicher 10.75, 10.59, 11.10 and Tata 407, LPT 709 trucks with clean papers, fair price and easy finance.",
   "telephone": "+91-78019-33232",
@@ -126,6 +130,26 @@ const BUSINESS = {
     {
       "@type": "City",
       "name": "Gandhinagar"
+    },
+    {
+      "@type": "City",
+      "name": "Surat"
+    },
+    {
+      "@type": "City",
+      "name": "Rajkot"
+    },
+    {
+      "@type": "City",
+      "name": "Mehsana"
+    },
+    {
+      "@type": "City",
+      "name": "Bharuch"
+    },
+    {
+      "@type": "City",
+      "name": "Godhra"
     },
     {
       "@type": "State",
@@ -407,6 +431,7 @@ export default function HomePage() {
               <div className="gu-box" lang="gu">
                 <h3>ખેડામાં સેકન્ડ હેન્ડ આઈશર અને ટાટા ટ્રક</h3>
                 <p>રતનપુર, ખેડા ખાતે અમારા યાર્ડ પર ચેક કરેલી જૂની આઈશર 10.75, 10.59, 11.10 અને ટાટા 407, LPT 709 ટ્રક વાજબી ભાવે મળે છે. ખેડા, નડિયાદ, આણંદ અને અમદાવાદના ગ્રાહકો માટે RC ટ્રાન્સફર અને ફાઇનાન્સની સુવિધા. બધી ટ્રક સેકન્ડ હેન્ડ છે, નવી કે ફર્સ્ટ ઓનર નથી. ફોન / વોટ્સએપ: <a href="tel:+917801933232">78019 33232</a></p>
+          <p style={{ marginTop: 8 }}><Link href="/gu">ગુજરાતીમાં આખી માહિતી વાંચો →</Link></p>
               </div>
               <a href="https://wa.me/917801933232?text=Hi%2C%20I%20am%20looking%20for%20a%20used%20Eicher%20truck%20near%20me." className="btn btn-wa"><Icon name="chat" />Ask What's Available</a>
             </div>

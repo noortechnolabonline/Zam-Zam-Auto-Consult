@@ -1325,3 +1325,9 @@ body.menu-open .whatsapp, body.menu-open .to-top { opacity: 0; visibility: hidde
 .cc-grid { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 1000px) { .cc-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .cc-grid { grid-template-columns: 1fr; } }
+
+/* Gujarati page: fonts with Gujarati letters */
+.gu-page, .gu-page h1, .gu-page h2, .gu-page h3, .gu-page b, .gu-page summary, .gu-page .btn {
+  font-family: "Noto Sans Gujarati", "Nirmala UI", "Shruti", var(--body);
+}
+.gu-page .btn { letter-spacing: .3px; }

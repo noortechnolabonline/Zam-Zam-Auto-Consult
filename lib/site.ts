@@ -19,4 +19,6 @@ export const PHONES = {
 
 export const WHATSAPP_NUMBER = "917801933232";
 export const wa = (text?: string) => `https://wa.me/${WHATSAPP_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+/** English home and Gujarati page point to each other for Google */
+export const HOME_LANGS = { "en-IN": "/", "gu-IN": "/gu", "x-default": "/" };
 export const abs = (path: string) => SITE.url + (path === "/" ? "/" : path);

@@ -12,6 +12,7 @@ const LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: "/about", label: "About Us", icon: "shield" },
   { href: "/#faq", label: "FAQ", icon: "chat" },
   { href: "/contact", label: "Contact", icon: "phone" },
+  { href: "/gu", label: "ગુજરાતી", icon: "chat" },
 ];
 
 export default function Header() {

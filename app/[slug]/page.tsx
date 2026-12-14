@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (m) return seo(`Used ${m.name} for Sale in Kheda, Gujarat | Zam Zam Auto Consult`,
     `Buy a second-hand ${m.name} truck in Kheda, Gujarat. Checked condition, clean papers, RC transfer and used truck finance for buyers in Kheda, Nadiad, Anand and Ahmedabad. Call 78019 33232.`, `/${slug}`);
   const c = findCity(slug);
-  if (c) return { ...seo(c.title, c.desc, `/${slug}`), other: { "geo.placename": `${c.name}, Gujarat` } };
+  if (c) return { ...seo(c.title, c.desc, `/${slug}`), other: { "geo.placename": c.name === "Gujarat" ? "Gujarat" : `${c.name}, Gujarat` } };
   return {};
 }
 
